@@ -1,0 +1,69 @@
+/* Estilos para a seção Instagram (agora em carrossel, igual 'nossas coleções') */
+.instagram-section {
+    background-color: #f9f3f4; /* cor de contraste suave (mesma família de 'coleções') */
+    padding: 60px 30px;
+    text-align: center;
+}
+
+.instagram-title {
+    font-size: 28px;
+    color: #6d0000;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.instagram-handle {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.instagram-slider {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.instagram-track {
+    display: flex;
+    gap: 20px;
+    transition: transform 0.6s ease;
+}
+
+.insta-card {
+    min-width: 260px;
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 8px;
+    text-align: center;
+}
+
+.insta-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+.instagram-prev,
+.instagram-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(109,0,0,0.85);
+    color: #fff;
+    border: none;
+    font-size: 26px;
+    padding: 10px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.instagram-prev { left: 0; }
+.instagram-next { right: 0; }
+
+@media (max-width: 768px) {
+    .insta-card { min-width: 160px; }
+    .insta-card img { height: 140px; }
+}

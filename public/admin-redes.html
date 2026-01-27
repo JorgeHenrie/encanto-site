@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin - Redes sociais</title>
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <link rel="stylesheet" href="../assets/css/produtos.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <main class="admin-main">
+      <header class="admin-main__header">
+        <h1>Redes sociais</h1>
+        <div class="admin-user"><a href="login.html">Minha conta</a></div>
+      </header>
+
+      <section class="admin-dashboard">
+        <div class="admin-dashboard__header">
+          <h1>Gerenciar redes sociais</h1>
+          <div class="admin-dashboard__actions">
+            <a href="admin.html" class="btn-primary">Voltar ao painel</a>
+          </div>
+        </div>
+
+        <section class="admin-dashboard__content">
+          <h2>Links configurados</h2>
+          <p class="admin-dashboard__hint">Cadastre aqui os links das suas redes sociais. Eles serão usados automaticamente em todo o site.</p>
+
+          <div class="admin-table-wrapper">
+            <table class="admin-table" id="redesTable">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nome interno</th>
+                  <th>Rótulo</th>
+                  <th>URL</th>
+                  <th>Ordem</th>
+                  <th>Ativo</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="redesBody"></tbody>
+            </table>
+          </div>
+
+          <h2>Novo link de rede social</h2>
+          <form id="novaRedeForm" class="admin-form">
+            <div class="form-row">
+              <label>
+                Nome interno (slug)
+                <input type="text" id="novaRedeNomeInterno" placeholder="instagram" required />
+              </label>
+              <label>
+                Rótulo para exibição
+                <input type="text" id="novaRedeRotulo" placeholder="Instagram" required />
+              </label>
+              <label>
+                URL
+                <input type="url" id="novaRedeUrl" placeholder="https://instagram.com/sualoja" required />
+              </label>
+            </div>
+            <div class="form-row">
+              <label>
+                Ordem
+                <input type="number" id="novaRedeOrdem" min="1" value="1" required />
+              </label>
+              <label class="checkbox-inline">
+                <input type="checkbox" id="novaRedeAtivo" checked />
+                Ativo
+              </label>
+            </div>
+            <button type="submit" class="btn-primary">Adicionar link</button>
+            <p id="redeFormMsg" class="msg"></p>
+          </form>
+
+          <p id="redesMsg" class="msg"></p>
+        </section>
+      </section>
+    </main>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>
+              Ordem
+              <input type="number" id="novaOrdemRede" min="1" value="1" />
+            </label>
+            <label class="checkbox-inline">
+              <input type="checkbox" id="novaAtivoRede" checked />
+              Ativo
+            </label>
+          </div>
+          <button type="submit" class="btn-primary">Cadastrar link</button>
+        </form>
+
+        <p id="redesMsg" class="msg"></p>
+      </section>
+    </main>
+  </div>
+
+  <script src="../assets/js/admin-redes.js"></script>
+</body>
+</html>

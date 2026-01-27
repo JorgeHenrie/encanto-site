@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <main class="admin-main">
+      <header class="admin-main__header">
+        <h1>Menu principal</h1>
+        <div class="admin-user"><a href="login.html">Minha conta</a></div>
+      </header>
+
+      <section class="admin-dashboard">
+        <div class="admin-dashboard__header">
+          <h1>Editar menu principal</h1>
+          <div class="admin-dashboard__actions">
+            <a href="admin.html" class="btn-primary">Voltar ao painel</a>
+          </div>
+        </div>
+
+        <section class="admin-dashboard__content">
+          <h2>Itens do menu principal</h2>
+          <p class="admin-dashboard__hint">Altere os títulos das seções principais do menu do site. Essas categorias aparecem como itens de topo no menu.</p>
+
+          <div class="admin-table-wrapper">
+            <table class="admin-table" id="menuTable">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nome (título no menu)</th>
+                  <th>Descrição interna</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="menuBody"></tbody>
+            </table>
+          </div>
+
+          <h2>Nova categoria do menu</h2>
+          <form id="novaCategoriaForm" class="admin-form">
+            <div class="form-row">
+              <label>
+                Nome da categoria (menu)
+                <input type="text" id="novaCategoriaNome" required />
+              </label>
+              <label>
+                Descrição interna
+                <input type="text" id="novaCategoriaDesc" />
+              </label>
+            </div>
+            <button type="submit" class="btn-primary">Adicionar categoria</button>
+            <p id="categoriaFormMsg" class="msg"></p>
+          </form>
+
+          <p id="menuMsg" class="msg"></p>
+        </section>
+      </section>
+    </main>
+
+        <h2 style="margin-top:16px;">Nova categoria do menu</h2>
+        <form id="novaCategoriaForm" class="admin-form">
+          <div class="form-row">
+            <label>
+              Nome exibido
+              <input type="text" id="novaCategoriaNome" required />
+            </label>
+            <label>
+              Descrição (opcional)
+              <input type="text" id="novaCategoriaDesc" />
+            </label>
+          </div>
+          <button type="submit" class="btn-primary">Adicionar categoria</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="../assets/js/admin-menu.js"></script>
+</body>
+</html>

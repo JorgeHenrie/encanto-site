@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login - Encanto</title>
+  <link rel="stylesheet" href="../assets/css/login.css">
+</head>
+<body>
+  <main class="login-container">
+    <div class="card">
+      <div class="card-header">
+        <h1>Minha Conta</h1>
+        <nav class="tabs" role="tablist">
+          <button class="tab active" data-target="loginTab" role="tab" aria-selected="true">Entrar</button>
+          <button class="tab" data-target="registerTab" role="tab" aria-selected="false">Criar conta</button>
+        </nav>
+      </div>
+
+      <div class="card-body">
+        <section id="loginTab" class="tab-panel">
+          <form id="loginForm" autocomplete="on">
+            <label for="loginEmail">E-mail</label>
+            <input id="loginEmail" name="email" type="email" required autocomplete="email" />
+
+            <label for="loginSenha">Senha</label>
+            <input id="loginSenha" name="senha" type="password" required autocomplete="current-password" />
+
+            <button type="submit" class="btn-primary">Entrar</button>
+          </form>
+        </section>
+
+        <section id="registerTab" class="tab-panel hidden">
+          <form id="registerForm" autocomplete="on">
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" type="text" required autocomplete="name" />
+
+            <label for="regEmail">E-mail</label>
+            <input id="regEmail" name="email" type="email" required autocomplete="email" />
+
+            <label for="regSenha">Senha</label>
+            <input id="regSenha" name="senha" type="password" required autocomplete="new-password" />
+
+            <button type="submit" class="btn-primary">Criar conta</button>
+          </form>
+        </section>
+
+        <p id="message" class="msg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Editar Seções da Home - Admin</title>
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <link rel="stylesheet" href="../assets/css/produtos.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar__header">
+        <div class="admin-sidebar__brand">Encanto Admin</div>
+      </div>
+      <div class="admin-sidebar__section">
+        <div class="admin-sidebar__section-title">Início</div>
+        <ul class="admin-menu">
+          <li class="admin-menu__item"><a href="admin.html">Painel</a></li>
+        </ul>
+      </div>
+      <div class="admin-sidebar__section">
+        <div class="admin-sidebar__section-title">Gestão</div>
+        <ul class="admin-menu">
+          <li class="admin-menu__item"><a href="admin-produtos.html">Produtos</a></li>
+          <li class="admin-menu__item"><a href="admin-banners.html">Banners</a></li>
+          <li class="admin-menu__item admin-menu__item--active"><a href="admin-secoes.html">Seções da home</a></li>
+          <li class="admin-menu__item"><a href="admin-menu.html">Menu principal</a></li>
+          <li class="admin-menu__item"><a href="admin-subcategorias.html">Subcategorias</a></li>
+          <li class="admin-menu__item"><a href="admin-redes.html">Redes sociais</a></li>
+        </ul>
+      </div>
+      <div class="admin-sidebar__section">
+        <div class="admin-sidebar__section-title">Meios de entrega</div>
+        <ul class="admin-menu">
+          <li class="admin-menu__item"><a href="#">Configurar frete (em breve)</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-main__header">
+        <h1>Editar seções da home</h1>
+        <div class="admin-user"><a href="login.html">Minha conta</a></div>
+      </header>
+
+      <section class="admin-dashboard banners-admin">
+        <div class="admin-dashboard__header">
+          <h1>Editar seções da home</h1>
+          <div class="admin-dashboard__actions">
+            <a href="admin.html" class="btn-primary">Voltar ao painel</a>
+          </div>
+        </div>
+
+        <section class="admin-dashboard__content">
+          <h2>Itens das seções</h2>
+          <p class="admin-dashboard__hint">Escolha a seção, reordene os cards por arrastar, troque imagens e textos. Isso atualiza o conteúdo da home sem precisar mexer em código.</p>
+
+          <div class="admin-filters">
+            <label>
+              Seção
+              <select id="selecaoSecao">
+                <option value="instagram">Instagram</option>
+                <option value="novidades">Novidades</option>
+                <option value="colecoes">Coleções</option>
+                <option value="encantos">Encantos</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="admin-table-wrapper">
+            <table class="admin-table" id="secoesTable">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Ordem</th>
+                  <th>Título</th>
+                  <th>Subtítulo</th>
+                  <th>Descrição</th>
+                  <th>Link</th>
+                  <th>Imagem</th>
+                  <th>Ativo</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="secoesBody"></tbody>
+            </table>
+          </div>
+          <div class="admin-banners-toolbar">
+            <button type="button" id="btnSalvarOrdemSecao" class="btn-primary btn-small">Salvar ordenação</button>
+          </div>
+
+          <p id="secoesMsg" class="msg"></p>
+
+          <h2>Novo item de seção</h2>
+          <form id="novaSecaoForm" class="admin-form" enctype="multipart/form-data">
+            <div class="form-row">
+              <label>
+                Seção
+                <select id="novaSecao" required>
+                  <option value="instagram">Instagram</option>
+                  <option value="novidades">Novidades</option>
+                  <option value="colecoes">Coleções</option>
+                  <option value="encantos">Encantos</option>
+                </select>
+              </label>
+              <label>
+                Ordem
+                <input type="number" id="novaOrdemSecao" min="1" value="1" required>
+              </label>
+              <label>
+                Título
+                <input type="text" id="novoTituloSecao" required>
+              </label>
+            </div>
+            <div class="form-row">
+              <label>
+                Subtítulo
+                <input type="text" id="novoSubtituloSecao">
+              </label>
+              <label>
+                Descrição
+                <input type="text" id="novaDescricaoSecao">
+              </label>
+              <label>
+                Link (opcional)
+                <input type="text" id="novoLinkSecao" placeholder="https://...">
+              </label>
+            </div>
+            <div class="form-row">
+              <label>
+                Imagem (upload)
+                <input type="file" id="novaImagemSecao" accept="image/*" required>
+              </label>
+              <label class="checkbox-inline">
+                <input type="checkbox" id="novoAtivoSecao" checked>
+                Ativo
+              </label>
+            </div>
+            <button type="submit" class="btn-primary">Cadastrar item</button>
+            <p id="secoesFormMsg" class="msg"></p>
+          </form>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="../assets/js/admin-secoes.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin - Subcategorias</title>
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <link rel="stylesheet" href="../assets/css/produtos.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <main class="admin-main">
+      <header class="admin-main__header">
+        <h1>Subcategorias</h1>
+        <div class="admin-user"><a href="login.html">Minha conta</a></div>
+      </header>
+
+      <section class="admin-dashboard">
+        <div class="admin-dashboard__header">
+          <h1>Gerenciar subcategorias</h1>
+          <div class="admin-dashboard__actions">
+            <a href="admin.html" class="btn-primary">Voltar ao painel</a>
+          </div>
+        </div>
+
+        <section class="admin-dashboard__content">
+          <h2>Lista de subcategorias</h2>
+          <p class="admin-dashboard__hint">Organize as subcategorias que aparecem nos menus suspensos do site. Escolha a categoria principal e gerencie suas subcategorias.</p>
+
+          <div class="admin-filters">
+            <label>
+              Categoria principal
+              <select id="filtroCategoriaSub" class="filter-select">
+                <option value="">Todas</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="admin-table-wrapper">
+            <table class="admin-table" id="subcategoriasTable">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Categoria</th>
+                  <th>Subcategoria</th>
+                  <th>Subcategoria pai</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="subcategoriasBody"></tbody>
+            </table>
+          </div>
+
+          <h2>Nova subcategoria</h2>
+          <form id="novaSubcategoriaForm" class="admin-form">
+            <div class="form-row">
+              <label>
+                Categoria
+                <select id="novaSubcategoriaCategoria" required></select>
+              </label>
+              <label>
+                Nome da subcategoria
+                <input type="text" id="novaSubcategoriaNome" required />
+              </label>
+              <label>
+                Subcategoria pai (opcional)
+                <select id="novaSubcategoriaPai">
+                  <option value="">Nenhuma</option>
+                </select>
+              </label>
+            </div>
+            <button type="submit" class="btn-primary">Adicionar subcategoria</button>
+            <p id="subcategoriaFormMsg" class="msg"></p>
+          </form>
+
+          <p id="subcategoriasMsg" class="msg"></p>
+        </section>
+      </section>
+    </main>
+              <select id="novaCategoriaId" required>
+                <option value="">Selecione...</option>
+              </select>
+            </label>
+            <label>
+              Subcategoria pai (opcional)
+              <select id="novaParentId">
+                <option value="">(sem pai)</option>
+              </select>
+            </label>
+            <label>
+              Nome
+              <input type="text" id="novaNome" required />
+            </label>
+          </div>
+          <div class="form-row">
+            <label>
+              Descrição (opcional)
+              <input type="text" id="novaDescricao" />
+            </label>
+          </div>
+          <button type="submit" class="btn-primary">Cadastrar subcategoria</button>
+        </form>
+
+        <p id="subcatsMsg" class="msg"></p>
+      </section>
+    </main>
+  </div>
+
+  <script src="../assets/js/admin-subcategorias.js"></script>
+</body>
+</html>

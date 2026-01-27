@@ -1,0 +1,17 @@
+.login-container{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(180deg,#fff 0%,#f7f7fb 100%);font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+.card{width:100%;max-width:420px;background:#fff;border-radius:12px;box-shadow:0 8px 30px rgba(22,27,40,0.08);overflow:hidden}
+.card-header{padding:20px 24px;border-bottom:1px solid #f0f0f5}
+.card-header h1{margin:0;font-size:20px;color:#111}
+.tabs{margin-top:12px;display:flex;gap:8px}
+.tab{background:transparent;border:none;padding:8px 12px;border-radius:8px;font-weight:600;color:#6b7280;cursor:pointer}
+.tab.active{background:#f3f4f6;color:#111}
+.card-body{padding:20px}
+.tab-panel{display:block}
+.tab-panel.hidden{display:none}
+label{display:block;margin-top:12px;font-size:14px;color:#374151}
+input{width:100%;padding:12px 14px;margin-top:6px;border:1px solid #e6e9ef;border-radius:10px;font-size:14px;color:#111;background:#fff}
+.btn-primary{width:100%;padding:12px;margin-top:18px;background:#111827;color:#fff;border:none;border-radius:10px;font-weight:600;cursor:pointer}
+.btn-primary:hover{opacity:.95}
+.msg{color:#ef4444;margin-top:12px;text-align:center;font-size:14px}
+
+@media (max-width:420px){.card{border-radius:10px;margin:8px}}

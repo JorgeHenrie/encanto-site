@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gerenciar Banners - Admin</title>
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <link rel="stylesheet" href="../assets/css/produtos.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar__header">
+        <div class="admin-sidebar__brand">Encanto Admin</div>
+      </div>
+      <div class="admin-sidebar__section">
+        <div class="admin-sidebar__section-title">Início</div>
+        <ul class="admin-menu">
+          <li class="admin-menu__item"><a href="admin.html">Painel</a></li>
+        </ul>
+      </div>
+      <div class="admin-sidebar__section">
+        <div class="admin-sidebar__section-title">Gestão</div>
+        <ul class="admin-menu">
+          <li class="admin-menu__item"><a href="admin-produtos.html">Produtos</a></li>
+          <li class="admin-menu__item admin-menu__item--active"><a href="admin-banners.html">Banners</a></li>
+          <li class="admin-menu__item"><a href="admin-secoes.html">Seções da home</a></li>
+          <li class="admin-menu__item"><a href="admin-menu.html">Menu principal</a></li>
+          <li class="admin-menu__item"><a href="admin-subcategorias.html">Subcategorias</a></li>
+          <li class="admin-menu__item"><a href="admin-redes.html">Redes sociais</a></li>
+        </ul>
+      </div>
+      <div class="admin-sidebar__section">
+        <div class="admin-sidebar__section-title">Meios de entrega</div>
+        <ul class="admin-menu">
+          <li class="admin-menu__item"><a href="#">Configurar frete (em breve)</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-main__header">
+        <h1>Gerenciar banners da home</h1>
+        <div class="admin-user"><a href="login.html">Minha conta</a></div>
+      </header>
+
+      <section class="admin-dashboard banners-admin">
+        <div class="admin-dashboard__header">
+          <h1>Gerenciar banners da home</h1>
+          <div class="admin-dashboard__actions">
+            <a href="admin.html" class="btn-primary">Voltar ao painel</a>
+          </div>
+        </div>
+
+        <section class="admin-dashboard__content">
+          <h2>Banners cadastrados</h2>
+          <p class="admin-dashboard__hint">Arraste as linhas para reordenar. Altere textos, link e imagem para atualizar o slider da home.</p>
+          <div class="admin-table-wrapper">
+            <table class="admin-table" id="bannersTable">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Ordem</th>
+                  <th>Título pequeno</th>
+                  <th>Título grande</th>
+                  <th>Texto botão</th>
+                  <th>Link botão</th>
+                  <th>Imagem</th>
+                  <th>Ativo</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="bannersBody"></tbody>
+            </table>
+          </div>
+          <div class="admin-banners-toolbar">
+            <button type="button" id="btnSalvarOrdem" class="btn-primary btn-small">Salvar ordenação</button>
+          </div>
+
+          <h2>Novo banner</h2>
+          <form id="novoBannerForm" class="admin-form" enctype="multipart/form-data">
+            <div class="form-row">
+              <label>
+                Ordem
+                <input type="number" id="novoOrdem" min="1" value="1" required>
+              </label>
+              <label>
+                Título pequeno
+                <input type="text" id="novoTituloPequeno" required>
+              </label>
+              <label>
+                Título grande
+                <input type="text" id="novoTituloGrande" required>
+              </label>
+            </div>
+            <div class="form-row">
+              <label>
+                Texto do botão
+                <input type="text" id="novoTextoBotao" value="CONFIRA" required>
+              </label>
+              <label>
+                Link do botão
+                <input type="text" id="novoLinkBotao" value="#" required>
+              </label>
+              <label>
+                Imagem (upload)
+                <input type="file" id="novoImagemArquivo" accept="image/*" required>
+              </label>
+            </div>
+            <div class="form-row">
+              <label class="checkbox-inline">
+                <input type="checkbox" id="novoAtivo" checked>
+                Ativo
+              </label>
+            </div>
+            <button type="submit" class="btn-primary">Cadastrar banner</button>
+            <p id="bannerFormMsg" class="msg"></p>
+          </form>
+
+          <p id="bannersMsg" class="msg"></p>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="../assets/js/admin-banners.js"></script>
+</body>
+</html>

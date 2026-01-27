@@ -1,0 +1,71 @@
+.novos-encantos-section {
+    background-color: #f6e9ec; /* contraste elegante com marsala */
+    padding: 60px 30px;
+}
+
+.novos-encantos-title {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 40px;
+    color: #6d0000;
+    font-weight: bold;
+}
+
+/* Slider */
+.encantos-slider {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+/* Track */
+.encantos-track {
+    display: flex;
+    gap: 20px;
+    transition: transform 0.6s ease;
+}
+
+/* Card */
+.encanto-card {
+    min-width: 260px;
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+}
+
+.encanto-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.encanto-card h3 {
+    margin: 12px 0 5px;
+    font-size: 16px;
+}
+
+.encanto-card p {
+    font-weight: bold;
+    color: #6d0000;
+}
+
+/* Botões */
+.encanto-prev,
+.encanto-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(109,0,0,0.8);
+    color: #fff;
+    border: none;
+    font-size: 26px;
+    padding: 10px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.encanto-prev { left: 0; }
+.encanto-next { right: 0; }

@@ -1,0 +1,5 @@
+node_modules/
+.env
+.env.txt
+db.js.txt
+package-lock.json

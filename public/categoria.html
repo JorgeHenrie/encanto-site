@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Encanto Moda Íntima - Categoria</title>
+  <!-- CSS GLOBAL -->
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <!-- CSS HEADER / MENU -->
+  <link rel="stylesheet" href="../assets/css/header.css">
+  <!-- CSS PRODUTOS / CATEGORIA -->
+  <link rel="stylesheet" href="../assets/css/produtos.css">
+</head>
+<body>
+  <!-- ================= HEADER SUPERIOR ================= -->
+  <header class="top-header">
+    <div class="top-header-content">
+
+      <!-- Logo (botão Home) -->
+      <div class="logo">
+        <a href="index.html" class="logo-link" aria-label="Home" title="Home">
+          <img src="../assets/images/logo/logo3.png" alt="Encanto Moda Íntima">
+        </a>
+      </div>
+
+      <!-- Busca -->
+      <div class="search-box">
+        <input type="text" placeholder="O que você está buscando?" aria-label="buscar">
+        <button type="button" aria-label="Buscar" class="search-btn">
+          <!-- mesmo SVG da home -->
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="2" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Ícones -->
+      <div class="header-icons">
+        <div class="icon-item cart">
+          <span>🛒</span>
+          <p>Meu carrinho</p>
+          <span class="cart-count">0</span>
+        </div>
+
+        <div class="icon-item user-item">
+          <span class="user-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-3-3.87" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M4 21v-2a4 4 0 0 1 3-3.87" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <p id="userArea"><a href="login.html" id="userLink">Minha conta</a></p>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ================= MENU PRINCIPAL ================= -->
+  <nav class="main-nav">
+    <!-- será preenchido por categorias_ui.js, como na home -->
+  </nav>
+
+  <main class="categoria-page">
+    <div class="categoria-page__header">
+      <h1 id="categoria-title">Produtos</h1>
+      <div class="categoria-page__sort">
+        <label for="sort-select">Ordenar por:</label>
+        <select id="sort-select">
+          <option value="recentes">Mais recentes</option>
+          <option value="preco-asc">Menor preço</option>
+          <option value="preco-desc">Maior preço</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="categoria-page__content">
+      <aside class="categoria-filtros">
+        <section class="categoria-filtros__grupo" id="filtro-subcategorias">
+          <h2>Subcategoria</h2>
+          <div class="categoria-filtros__opcoes" id="subcategorias-list"></div>
+        </section>
+        <section class="categoria-filtros__grupo" id="filtro-tamanhos">
+          <h2>Tamanho</h2>
+          <div class="categoria-filtros__opcoes" id="tamanhos-list"></div>
+        </section>
+      </aside>
+
+      <section class="categoria-produtos">
+        <div id="categoria-info" class="categoria-produtos__info"></div>
+        <div id="produtos-grid" class="product-grid"></div>
+        <div id="produtos-empty" class="categoria-produtos__empty" style="display:none;">
+          Nenhum produto encontrado para os filtros selecionados.
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../assets/js/header.js"></script>
+  <script src="../assets/js/categorias_ui.js"></script>
+  <script src="../assets/js/categoria.js"></script>
+</body>
+</html>

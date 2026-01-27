@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin - Produtos</title>
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <link rel="stylesheet" href="../assets/css/produtos.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar__header">
+        <div class="admin-sidebar__brand">Encanto Admin</div>
+      </div>
+      <div class="admin-sidebar__section">
+        <div class="admin-sidebar__section-title">Início</div>
+        <ul class="admin-menu">
+          <li class="admin-menu__item"><a href="admin.html">Painel</a></li>
+        </ul>
+      </div>
+      <div class="admin-sidebar__section">
+        <div class="admin-sidebar__section-title">Gestão</div>
+        <ul class="admin-menu">
+          <li class="admin-menu__item admin-menu__item--active"><a href="admin-produtos.html">Produtos</a></li>
+          <li class="admin-menu__item"><a href="admin-banners.html">Banners</a></li>
+          <li class="admin-menu__item"><a href="admin-secoes.html">Seções da home</a></li>
+          <li class="admin-menu__item"><a href="admin-menu.html">Menu principal</a></li>
+          <li class="admin-menu__item"><a href="admin-subcategorias.html">Subcategorias</a></li>
+          <li class="admin-menu__item"><a href="admin-redes.html">Redes sociais</a></li>
+        </ul>
+      </div>
+      <div class="admin-sidebar__section">
+        <div class="admin-sidebar__section-title">Meios de entrega</div>
+        <ul class="admin-menu">
+          <li class="admin-menu__item"><a href="#">Configurar frete (em breve)</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-main__header">
+        <h1>Cadastro de Produtos</h1>
+        <div class="admin-user"><a href="login.html">Minha conta</a></div>
+      </header>
+
+      <section class="admin-dashboard">
+        <div class="admin-dashboard__header">
+          <div>
+            <h2>Novo produto</h2>
+            <p class="admin-dashboard__hint">Preencha as informações abaixo para cadastrar um novo item no catálogo.</p>
+          </div>
+        </div>
+
+        <div class="admin-produtos-layout">
+          <form id="produtoForm" class="produto-form-card">
+            <div class="produto-form__grid">
+              <div class="produto-form__group produto-form__group--full">
+                <label for="nome">Nome do produto</label>
+                <input name="nome" id="nome" required />
+              </div>
+
+              <div class="produto-form__group produto-form__group--full">
+                <label for="descricao">Descrição</label>
+                <textarea name="descricao" id="descricao" rows="3" placeholder="Destaque os diferenciais do produto"></textarea>
+              </div>
+
+              <div class="produto-form__group">
+                <label for="preco">Preço (R$)</label>
+                <input name="preco" id="preco" type="number" step="0.01" min="0" required />
+              </div>
+
+              <div class="produto-form__group">
+                <label for="estoque">Estoque inicial</label>
+                <input name="estoque" id="estoque" type="number" min="0" value="0" />
+              </div>
+
+              <div class="produto-form__group">
+                <label for="tamanho">Tamanho</label>
+                <select name="tamanho" id="tamanho">
+                  <option value="">Selecione...</option>
+                  <option value="PP">PP</option>
+                  <option value="P">P</option>
+                  <option value="M">M</option>
+                  <option value="G">G</option>
+                  <option value="GG">GG</option>
+                  <option value="XG">XG</option>
+                </select>
+              </div>
+
+              <div class="produto-form__group">
+                <label for="subcategoria">Categoria / subcategoria</label>
+                <select id="subcategoria" name="subcategoria_id" required>
+                  <option value="">Carregando...</option>
+                </select>
+              </div>
+
+              <div class="produto-form__group">
+                <label for="imagem">Imagem do produto</label>
+                <input type="file" name="imagem" id="imagem" accept="image/*" />
+              </div>
+
+              <div class="produto-form__group">
+                <label for="preco_atacado">Preço atacado (R$)</label>
+                <input name="preco_atacado" id="preco_atacado" type="number" step="0.01" min="0" />
+              </div>
+
+              <div class="produto-form__group">
+                <label for="custo_adicional">Custo adicional (R$)</label>
+                <input name="custo_adicional" id="custo_adicional" type="number" step="0.01" min="0" />
+              </div>
+
+              <div class="produto-form__group">
+                <label for="juros">Juros (%)</label>
+                <input name="juros" id="juros" type="number" step="0.01" min="0" />
+              </div>
+
+              <div class="produto-form__group">
+                <label for="custo_fixo">Custo fixo (R$)</label>
+                <input name="custo_fixo" id="custo_fixo" type="number" step="0.01" min="0" />
+              </div>
+
+              <div class="produto-form__group">
+                <label for="custo_total">Custo total (R$)</label>
+                <input name="custo_total" id="custo_total" type="number" step="0.01" min="0" />
+              </div>
+
+              <div class="produto-form__group">
+                <label for="margem">Margem (%)</label>
+                <input name="margem" id="margem" type="number" step="0.01" min="0" />
+              </div>
+            </div>
+
+            <div class="produto-form__footer">
+              <button type="submit" class="btn-primary">Salvar produto</button>
+              <p id="msg" class="msg"></p>
+            </div>
+          </form>
+
+          <section class="import-card">
+            <h2>Importar via planilha</h2>
+            <p>Suba um arquivo CSV exportado do Excel para cadastrar vários produtos de uma vez.</p>
+            <p class="import-card__hint"><small>NOME DO PRODUTO, TAMANHO, QUANTIDADE, PREÇO UNITÁRIO ATACADO, CUSTO ADICIONAL, JUROS, CUSTO FIXO, CUSTO TOTAL, MARGEM, PREÇO DE VENDA</small></p>
+            <form id="importForm" class="import-card__form">
+              <label class="file-input-label">
+                <span>Selecionar arquivo CSV</span>
+                <input type="file" id="csvFile" accept=".csv" required />
+              </label>
+              <button type="submit" class="btn-primary btn-small">Importar CSV</button>
+              <p id="importMsg" class="msg"></p>
+            </form>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../assets/js/admin-produtos.js"></script>
+</body>
+</html>
